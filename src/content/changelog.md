@@ -1,5 +1,11 @@
 <!-- 由 scripts/sync.mjs 从主仓库 docs/CHANGELOG.md 生成，不要手改 -->
 
+## 2.6.2 — 2026-12-14
+
+### 修正
+
+- 接入过 MCP 的 Cursor、Claude Code、Claude 桌面版一启动，Marlin 也会跟着自己打开。现在 Marlin 没开着时，这些助手启动时的连接由 Marlin 的转接程序直接应答，不再打开 Marlin；等助手第一次真正要读写文档时才打开它，这次请求照常完成。已经接入的不用重新设置
+
 ## 2.6.1 — 2026-11-13
 
 官网搬到了新地址 **https://marlin.mawork.cn**，原来的 marlin-md.cn 停用。
