@@ -46,4 +46,9 @@ scripts/sync.mjs、guide-markdown.mjs、video.mjs
 - 推到 main 后 Actions 同时发布两处：GitHub Pages，以及用 rsync 同步到服务器（job `server`，发布用户 `deploy-marlin`，密钥在仓库 Secrets：`DEPLOY_SSH_KEY`、`DEPLOY_KNOWN_HOSTS`、`DEPLOY_HOST`）
 - 部署到别的地址：构建前设 `SITE_URL`、`BASE_PATH`（Git Bash 里加 `MSYS_NO_PATHCONV=1`，否则 `/` 会被改写成 Git 的安装目录）。canonical、`sitemap.xml`、`robots.txt`、`llms.txt` 都跟着 `site` 生成（`src/pages/*.ts`）
 - 接入统计（Umami 或 Plausible）：下载按钮已带 `data-event="download-setup"` / `"download-portable"`
+- 开通国内镜像 `https://marlin.mawork.cn/dl/`（2026-12-18 还没上线，整个路径 404）：2.6.1 起程序在 GitHub 连不上时会去取 `/dl/latest.json`，现在取不到，国内连不上 GitHub 的用户收不到自动更新（主仓库 `docs/19-UPDATE.md` §1、`docs/21-PRD-2.1.md`「国内下载镜像」）。做法：
+  - 服务器上放在 `dist` 外面（如 `/app/marlin-website/dl/`），否则网站部署的 `rsync --delete` 会把它删掉；Nginx 加 `location /dl/` 指过去，`latest.json` 不缓存
+  - 放安装包、便携版，和一份 `latest.json`：照抄 GitHub Release 里那份，只把 `url` 改成镜像上的安装包（签名只跟文件内容有关，不用重签）。上传前核对 SHA-256 与 GitHub 上的一致
+  - 发版流程（`docs/19-UPDATE.md` §4）加一步「传到镜像」；`deploy-marlin` 的密钥只能写 `dist`，镜像要另配可写的用户或目录
+  - 再决定官网下载按钮是否也给国内用户指向镜像
 - 拿到代码签名证书后：删掉下载页「第一次运行时的安全提示」、下载引导里的 SmartScreen 说明、常见问题里对应的一条
